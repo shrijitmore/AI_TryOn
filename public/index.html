@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Try-On with Gemini</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1><i class="fas fa-tshirt"></i> Virtual Try-On</h1>
+            <p class="subtitle">Try clothes virtually using AI</p>
+        </header>
+
+        <main class="main-content">
+            <div class="upload-section">
+                <div class="upload-cards">
+                    <div class="upload-card">
+                        <div class="upload-area" id="person-upload-area">
+                            <i class="fas fa-user"></i>
+                            <h3>Your Photo</h3>
+                            <p>Upload a clear photo of yourself</p>
+                            <input type="file" id="person-image" name="personImage" accept="image/jpeg,image/png" required>
+                            <div class="preview-container">
+                                <img id="person-preview" src="" alt="Person preview">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="upload-card">
+                        <div class="upload-area" id="clothing-upload-area">
+                            <i class="fas fa-tshirt"></i>
+                            <h3>Clothing Item</h3>
+                            <p>Upload the clothing you want to try</p>
+                            <input type="file" id="clothing-image" name="clothingImage" accept="image/jpeg,image/png" required>
+                            <div class="preview-container">
+                                <img id="clothing-preview" src="" alt="Clothing preview">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="generate-btn" class="generate-button">
+                    <i class="fas fa-magic"></i>
+                    Generate Virtual Try-On
+                </button>
+            </div>
+
+            <div class="result-section">
+                <div class="result-header">
+                    <h2><i class="fas fa-wand-magic-sparkles"></i> Virtual Try-On Result</h2>
+                    <div class="loading-spinner" id="loading-spinner" style="display: none;">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                </div>
+                <div class="result-container">
+                    <div class="result-image-box">
+                        <div class="result-image-wrapper">
+                            <img id="result-preview" src="" alt="Virtual try-on result">
+                            <div class="result-overlay">
+                                <div class="result-actions">
+                                    <button class="action-button download-btn" id="download-btn">
+                                        <i class="fas fa-download"></i> Download
+                                    </button>
+                                    <button class="action-button share-btn" id="share-btn">
+                                        <i class="fas fa-share"></i> Share
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="result-info">
+                            <div class="result-stats">
+                                <div class="stat-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Generated in <span id="generation-time">0</span>s</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-image"></i>
+                                    <span>Resolution: <span id="image-resolution">0x0</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="status-message" class="status-message"></div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>Powered by Gemini AI &mdash; &copy; 2024 Shrjijt. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html> 
